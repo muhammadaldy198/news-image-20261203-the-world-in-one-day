@@ -233,8 +233,8 @@ def scene(kind, x, y, w, h):
 LY, LH = 166, 176
 R(8, LY, 1008, LH, fill=PAPER, outline=LINE)
 scene("mall", 14, LY+6, 330, 118); badge(20, LY+12, 1); tag(14, LY+6, 330, "4 KILLED · 26 WOUNDED")
-T(14, LY+130, "A daytime drone hit Obolon's Oasis mall minutes after an all-clear;", SANS(9.5), GREY)
-T(14, LY+142, "officials say 30+ were hurt in Kyiv. Crews searched into the afternoon.", SANS(9.5), GREY)
+T(14, LY+129, "Daytime drone hit Obolon's Oasis mall after an all-clear;", SANS(10.5), INK)
+T(14, LY+143, "26 wounded in Kyiv; crews searched into the afternoon.", SANS(10.5), INK)
 T(356, LY+8, "UKRAINE · WAR", SANS_B(9.5), RED); chip(700, LY+6, "CONFIRMED")
 for i, ln in enumerate(wrap("Russian drone strikes Kyiv shopping mall, killing four", SERIF_B(21), 344)):
     T(356, LY+24+i*24, ln, SERIF_B(21), INK)
@@ -260,14 +260,14 @@ def proj(lon, lat):
     return (MX+8 + (lon+180)/360*(MW-16), MY+18 + (78-lat)/140*(MH-24))
 for poly in CONT:
     P([proj(lon, lat) for lon, lat in poly], fill=(216, 203, 170), outline=(160, 148, 118))
-PINS = {1:(30,50),2:(0,20),3:(78,21),4:(-98,39),5:(10,50),6:(-77,39),7:(34,31),
+PINS = {1:(38,54),2:(-8,14),3:(78,21),4:(-98,39),5:(2,44),6:(-77,39),7:(40,26),
         8:(85,28),9:(116,40),10:(23,-3),11:(-52,-15),12:(150,-23),13:(-25,0)}
 for n, (lon, lat) in PINS.items():
     px, py = proj(lon, lat)
-    E(px-7, py-7, 14, 14, fill=RED, outline=PAPER, width=1)
-    T(px, py-4.5, str(n), SANS_B(8), PAPER, anchor="ma")
-T(MX+2, MY+MH+5, "1 Kyiv 2 Global 3 Delhi 4–6 Washington/Brussels 7 Gaza", SANS(8.5), GREY)
-T(MX+2, MY+MH+17, "8 Kathmandu 9 Beijing 10 Congo 11 Brasília 12 Mackay 13 Flyby", SANS(8.5), GREY)
+    E(px-8, py-8, 16, 16, fill=RED, outline=PAPER, width=1.2)
+    T(px, py-5, str(n), SANS_B(9), PAPER, anchor="ma")
+T(MX+2, MY+MH+4, "1 Kyiv 2 Global 3 Delhi 4–6 Wash./Brussels 7 Gaza", SANS(9.5), INK)
+T(MX+2, MY+MH+18, "8 Kathmandu 9 Beijing 10 Congo 11 Brasília 12 Mackay 13 Flyby", SANS(9.5), INK)
 T(MX+2, MY+MH+32, "Six continents touched before midnight UTC.", SERIF(10), NAVY)
 
 # ---------------- story grid 2-13 ----------------
@@ -330,38 +330,38 @@ ALSO = [
  ("CLIMATE","UN agency forecasts strongest El Niño since 1950","WMO"),
  ("SAUDI","Houthi missile debris hits Riyadh tower; 4 hurt","AL-MONITOR"),
  ("EU · META","Commission faults Meta on AI scam ads","EU COMM."),
- ("DENMARK","Joins France's nuclear deterrence pact in Paris","REUTERS"),
+ ("DENMARK","Joins France nuclear deterrence pact","REUTERS"),
  ("HAITI","Joint force retakes Carrefour power plant","WASH. POST"),
  ("US POLICY","Trump signs bipartisan energy permitting law","GUARDIAN"),
- ("ARGENTINA","BHP & Lundin approve $8.7B copper-gold mine","BHP"),
+ ("ARGENTINA","BHP & Lundin approve $8.7B mine","BHP"),
  ("OIL","Brent crude falls 2.5% to $92.94 on US supply","RIGZONE"),
  ("MARKETS","Wall St closes mixed; Nasdaq +0.3%, Dow −0.2%","NASDAQ"),
  ("JAPAN","Yen breaches 161/dollar; US–Japan hold FX talks","TREASURY"),
  ("ISRAEL","Six MPs back Eisenkot bid to oust Netanyahu","ANADOLU"),
- ("LEBANON","Hezbollah supporters clash with army in Beirut","GUARDIAN"),
+ ("LEBANON","Hezbollah supporters clash with army","GUARDIAN"),
  ("IRAN","Guards allege Hormuz mine; US sees no proof","CBS"),
- ("MALAYSIA","High Court acquits ex-PM Muhyiddin of sedition","THE STAR"),
- ("ETHIOPIA","Parliament ratifies executive presidency overhaul","WASH. POST"),
+ ("MALAYSIA","Court acquits ex-PM Muhyiddin","THE STAR"),
+ ("ETHIOPIA","Parliament ratifies presidency overhaul","WASH. POST"),
  ("CHESS","World Championship Game 8 drawn; Sindarov 5–3","FIDE"),
- ("GERMANY","Berlin summons Russian ambassador over Kyiv","AP"),
- ("BLACK SEA","Russia says it struck 2 arms cargo ships","REPORTED"),
- ("WEST PAPUA","Unrest leaves at least 37 dead, dozens held","REUTERS"),
+ ("GERMANY","Berlin summons Russian ambassador","AP"),
+ ("BLACK SEA","Russia says it struck 2 arms cargo ships","TASS"),
+ ("W. PAPUA","Unrest leaves at least 37 dead","REUTERS"),
  ("SRI LANKA","Flood toll passes 350; 366 still missing","ADA DERANA"),
- ("CALIFORNIA","Storm eases; 10.3 in of rain, 1 presumed dead","AP · NWS"),
+ ("CALIFORNIA","Storm eases; 1 presumed dead","AP · NWS"),
  ("VATICAN","Pope condemns West Bank church fires","AP · CNN"),
  ("UN · LEBANON","War crimes found on both sides, UN says","UN · OHCHR"),
  ("BITCOIN","Falls 12% to near $50,820 after Senate hearing","REUTERS"),
  ("NORWAY","Removes Nobel Peace Prize committee chair","AP"),
- ("LONDON","Six lawmakers break with Bennett; Eisenkot revives bid","REUTERS"),
+ ("LONDON","London & Paris reject Kaliningrad call","REUTERS"),
  ("SYRIA","Navy chief among 4 officers killed at Saudi base","AFP"),
  ("FRANCE","Votes 134–0 to probe 1935 Haiti indemnity","AFP"),
  ("S. KOREA","Court upholds ex-first lady's 5-year term","REUTERS"),
- ("SERBIA","Arrests 2 Russians in crypto-laundering raid","REUTERS"),
+ ("SERBIA","Arrests 2 Russians in crypto raid","REUTERS"),
  ("MEXICO","Arrests 4 mayors in corruption sweep","AP"),
- ("VENEZUELA","González announces return from exile","AFP"),
+ ("VENEZUELA","González to return from exile","AFP"),
  ("SUDAN","Welcomes UAE exit from mediation group","AFP"),
- ("DR CONGO","Drone hits UN guesthouse in Nyala, S. Darfur","AFP"),
- ("PERU","Swiss uncover 700-year-old pre-Hispanic burials","AFP"),
+ ("SUDAN","Drone hits UN guesthouse in Nyala, S. Darfur","AFP"),
+ ("PERU","700-year-old pre-Hispanic burials found","AFP"),
 ]
 AY = GY + 3 * (GH + GAP) + 4
 R(8, AY, 1008, 18, fill=NAVY)
